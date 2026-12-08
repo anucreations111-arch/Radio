@@ -4,304 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FM Radio">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#24150b">
-<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-title" content="Bharat Radio">
+<meta name="theme-color" content="#737a82">
 <link rel="apple-touch-icon" id="ico" href="">
-<title>FM Radio</title>
+<title>Bharat Radio</title>
+<meta name="claude:search" content="Pocket FM/AM transistor radio for India, styled like a handheld two-band radio with a silver body, blue tuning scales and a red needle. Pick a state or search a city to tune All India Radio (Akashvani) FM Gold, Rainbow, Vividh Bharati and main channels. Also known as live Indian radio player.">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:#24150b}
+:root{--bg:#e6e9ed;--ink:#1d2733;--mut:#5d6875;--line:#cfd5db;--card:#f6f8fa;--acc:#c8372d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--ink:#e8edf2;--mut:#98a3af;--line:#2c333a;--card:#1d2227}}
+:root[data-theme="dark"]{--bg:#14171a;--ink:#e8edf2;--mut:#98a3af;--line:#2c333a;--card:#1d2227}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;color:#2b1a0e;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif;background:radial-gradient(120% 60% at 50% 0,#4a2d18 0,#24150b 70%) #24150b}
-main{max-width:480px;margin:0 auto;padding:14px 14px 40px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid #ffb12e;outline-offset:2px}
-
-/* radio body */
-.radio{border-radius:30px;padding:14px;border:3px solid #2f1c0e;background:repeating-linear-gradient(92deg,rgba(0,0,0,.09) 0 2px,transparent 2px 7px),linear-gradient(150deg,#9a6638,#5e3a1e 60%,#4a2d17);box-shadow:0 24px 40px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,225,180,.28),inset 0 -3px 0 rgba(0,0,0,.35)}
-.face{border-radius:18px;padding:12px;background:linear-gradient(#efe3c8,#d9c9a4);box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
-.win{border-radius:12px;border:4px solid #b78d49;background:linear-gradient(#2c1b08,#170d03);padding:12px 14px 10px;box-shadow:inset 0 0 22px rgba(0,0,0,.8),0 1px 0 #fff6 }
-.top{display:flex;justify-content:space-between;align-items:center;color:#c9a15b;font-size:.78rem;letter-spacing:.12em}
-.lamp{display:inline-flex;align-items:center;gap:6px}
-.lamp i{width:10px;height:10px;border-radius:50%;background:#3a3a1a;box-shadow:inset 0 0 3px #000}
-.on-air .lamp i{background:#7dff6b;box-shadow:0 0 10px #7dff6b}
-#name{margin-top:8px;font-size:1.3rem;font-weight:800;line-height:1.2;min-height:2.4em;color:#ffb12e;text-shadow:0 0 12px rgba(255,177,46,.65);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#meta{color:#c9a15b;font-size:.85rem;min-height:1.2em;margin-top:2px}
-.scale{position:relative;height:34px;margin:12px 2px 0;background:repeating-linear-gradient(90deg,#c9a15b 0 1px,transparent 1px 10px) bottom/100% 9px no-repeat,repeating-linear-gradient(90deg,#c9a15b 0 2px,transparent 2px 20%) bottom/100% 18px no-repeat}
-#needle{position:absolute;top:0;bottom:0;left:0;width:3px;border-radius:2px;background:#ff4a2e;box-shadow:0 0 10px #ff4a2e;transition:left .6s cubic-bezier(.3,1.2,.4,1)}
-.nums{display:flex;justify-content:space-between;color:#c9a15b;font-size:.7rem;margin:3px 0 0}
-#st{color:#c9a15b;font-size:.78rem;margin-top:6px;text-align:right}
-
-.grille{margin-top:12px;height:78px;border-radius:12px;background:repeating-linear-gradient(90deg,#4a2f1a 0 4px,#1c1109 4px 8px);box-shadow:inset 0 3px 8px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;gap:7px}
-.grille b{width:7px;height:10px;border-radius:3px;background:#ffb12e;opacity:.25;box-shadow:0 0 8px rgba(255,177,46,.6)}
-.playing .grille b{animation:eq 1s ease-in-out infinite alternate;opacity:.9}
-.grille b:nth-child(2){animation-delay:.15s}.grille b:nth-child(3){animation-delay:.3s}.grille b:nth-child(4){animation-delay:.45s}.grille b:nth-child(5){animation-delay:.6s}.grille b:nth-child(6){animation-delay:.2s}.grille b:nth-child(7){animation-delay:.5s}
-@keyframes eq{from{height:8px}to{height:48px}}
-
-.ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:14px}
-.btn{width:54px;height:54px;border-radius:50%;border:2px solid #7a5a22;background:radial-gradient(circle at 35% 30%,#f2d48a,#b58a3a 60%,#7a5a22);color:#2b1a0e;display:grid;place-items:center;box-shadow:0 4px 0 #5d4318,0 6px 10px rgba(0,0,0,.4)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #5d4318}
-.btn svg{width:22px;height:22px;fill:currentColor}
-#play{position:relative;width:92px;height:92px;border-radius:50%;border:3px solid #7a5a22;background:radial-gradient(circle at 35% 30%,#5a4a3a,#1c1410 70%);box-shadow:0 5px 0 #0c0805,0 8px 14px rgba(0,0,0,.5),inset 0 0 0 5px #b78d49;display:grid;place-items:center;color:#ffb12e}
-#play svg{width:36px;height:36px;fill:currentColor;position:relative}
-.ring{position:absolute;inset:6px;border-radius:50%;transition:transform .6s cubic-bezier(.3,1.2,.4,1)}
-.ring i{position:absolute;top:2px;left:50%;width:5px;height:14px;margin-left:-2.5px;border-radius:3px;background:#ffb12e;box-shadow:0 0 8px #ffb12e}
-#play.busy svg{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.4}}
-.lbl{display:flex;justify-content:center;gap:0;font-size:.72rem;color:#5a4222;margin-top:8px}
-.lbl span{width:80px;text-align:center}
-
-/* guide */
-.guide{margin-top:16px;border-radius:18px;padding:12px 14px 6px;background:#f1e6cc;box-shadow:0 10px 20px rgba(0,0,0,.4),inset 0 0 0 1px #d4c19a}
-.tabs{display:flex;gap:8px}
-.tab{flex:1;padding:10px;border-radius:12px;border:2px solid #b78d49;background:transparent;font-weight:700;color:#5a4222}
-.tab[aria-selected="true"]{background:#7a4a22;color:#fff3da;border-color:#7a4a22}
-input[type=text]{width:100%;margin-top:12px;font:inherit;color:#2b1a0e;background:#fff9ea;border:2px solid #d4c19a;border-radius:12px;padding:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:2px solid #b78d49;background:#fff9ea;border-radius:999px;padding:7px 14px;font-size:.88rem;font-weight:600;color:#5a4222}
-.chip.sel{background:#7a4a22;color:#fff3da;border-color:#7a4a22}
-.opt{display:flex;align-items:center;gap:8px;color:#6b5230;font-size:.86rem;margin:4px 2px 2px}
-ul{list-style:none;margin:6px 0 0;padding:0}
-li{display:flex;align-items:center;border-bottom:1px solid #d4c19a}
-li:last-child{border-bottom:0}
-li .row{flex:1;text-align:left;background:none;border:0;padding:12px 4px;min-width:0}
-li .row b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-li .row span{display:block;color:#7b6340;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-li.on .row b{color:#c2410c}
-li.on .row b::before{content:"● ";color:#c2410c}
-li .s{background:none;border:0;color:#b8741a;font-size:1.5rem;padding:6px 12px;line-height:1}
-.note{color:#7b6340;font-size:.9rem;padding:14px 4px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:380px;margin:0 auto;padding:14px 16px 40px}
+.ant{width:13px;height:84px;margin:0 0 -6px 42px;border-radius:7px 7px 0 0;background:linear-gradient(90deg,#9aa1a8,#fff 45%,#7d848b);position:relative}
+.ant:before{content:"";position:absolute;left:-3px;top:-8px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8d949b)}
+.radio{border-radius:26px 26px 30px 30px;background:linear-gradient(150deg,#b4bac1,#6d747c);padding:14px 14px 16px;box-shadow:0 14px 28px #0005,inset 0 2px 2px #fff8}
+.panel{background:#f5f7f9;border-radius:14px;padding:12px 14px 10px;color:#1d2733;box-shadow:inset 0 0 0 1px #0002}
+.brand{text-align:center;font-weight:900;font-size:24px;letter-spacing:.04em}
+.sub{text-align:center;font-size:12px;letter-spacing:.14em;margin:2px 0 8px;color:#3a4654}
+.row{display:flex;align-items:center;gap:8px}
+.bl{font-size:17px;font-weight:600;width:26px}
+.sc{flex:1}
+.tk{display:flex;justify-content:space-between;font-size:12px;font-weight:600;padding:0 2px}
+.bar{height:14px;border-radius:4px;background:#2f6db5;position:relative;margin:2px 0 7px}
+.bar:before{content:"";position:absolute;left:3px;right:3px;top:4px;height:6px;background:#c7ccd2;border-radius:2px}
+.nd{position:absolute;top:-1px;width:5px;height:16px;border-radius:2px;background:#e0382c;left:4%;transition:left .5s cubic-bezier(.3,1.2,.4,1);box-shadow:0 0 3px #0006}
+.un{font-size:9px;line-height:1.1;width:28px;text-align:right}
+.lcd{display:flex;align-items:center;gap:8px;margin-top:4px;border-top:1px solid #0002;padding-top:8px;min-height:44px}
+.led{flex:none;width:10px;height:10px;border-radius:50%;background:#4b6b52}
+.led.on{background:#38e060;box-shadow:0 0 10px 4px #38e06099}
+#nm{font-weight:800;font-size:15px;line-height:1.2}
+#sb{font-size:12px;color:#4b5866}
+.grille{margin-top:12px;border-radius:14px;padding:12px;background:radial-gradient(circle,#2a2f35 0 2.2px,transparent 2.7px) 0 0/10px 10px,linear-gradient(#8c939a,#6f767d)}
+.ctl{background:#141a1fd9;border-radius:12px;padding:10px;color:#e8edf2}
+.bands{display:flex;gap:8px;margin-bottom:8px}
+.bands button{flex:1;padding:9px;border-radius:9px;border:1px solid #556;background:#222a31;color:#e8edf2;font:inherit;font-weight:800;letter-spacing:.08em}
+.bands button.on{background:#e0382c;border-color:#e0382c;color:#fff}
+select,input{width:100%;font:inherit;font-size:16px;color:#e8edf2;background:#222a31;border:1px solid #4a535c;border-radius:9px;padding:10px;margin-bottom:8px}
+.tr{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:4px}
+.tr button{border:0;cursor:pointer;color:#fff;display:grid;place-items:center;border-radius:50%}
+.sk{width:48px;height:48px;background:#2d363e}
+#pl{width:68px;height:68px;background:#e0382c}
+.tr svg{width:26px;height:26px;fill:currentColor}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.cnt{margin:18px 4px 6px;color:var(--mut);font-size:13px}
+ul{list-style:none;margin:0;padding:0}
+li button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}
+li b{display:block;font-weight:700}
+li span{font-size:12px;color:var(--mut)}
+li.on b{color:var(--acc)}
+.note{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.45}
 </style>
 </head>
 <body>
 <main>
-<div class="radio" id="radio">
-<div class="face">
-<div class="win">
-<div class="top"><span>FM STEREO</span><span class="lamp"><i></i>ON AIR</span></div>
-<div id="name">Find a station below</div>
-<div id="meta"></div>
-<div class="scale"><i id="needle"></i></div>
-<div class="nums"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
-<div id="st" aria-live="polite">Pick a station</div>
+<div class="ant"></div>
+<div class="radio">
+<div class="panel">
+<div class="brand">BHARAT</div>
+<div class="sub">FM/AM 2 BAND RADIO</div>
+<div class="row"><span class="bl">FM</span><div class="sc"><div class="tk"><span>87</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><div class="bar"><i class="nd" id="nf"></i></div></div><span class="un">MHz</span></div>
+<div class="row"><span class="bl">AM</span><div class="sc"><div class="tk"><span>53</span><span>80</span><span>100</span><span>130</span><span>160</span></div><div class="bar"><i class="nd" id="na"></i></div></div><span class="un">×10<br>kHz</span></div>
+<div class="lcd"><i class="led" id="led"></i><div><div id="nm">Pick a station</div><div id="sb" aria-live="polite">TUNE</div></div></div>
 </div>
-<div class="grille" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-<div class="ctl">
-<button class="btn" id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
-<button id="play" aria-label="Play"><span class="ring" id="ring"><i></i></span><span id="pi"></span></button>
-<button class="btn" id="next" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg></button>
+<div class="grille"><div class="ctl">
+<div class="bands"><button id="bf" class="on" type="button">FM</button><button id="ba" type="button">AM</button></div>
+<select id="st" aria-label="State"></select>
+<input id="q" type="search" placeholder="Search city or station" autocomplete="off">
+<div class="tr">
+<button class="sk" id="pv" type="button" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+<button id="pl" type="button" aria-label="Play"></button>
+<button class="sk" id="nx" type="button" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4L15.2 12z"/></svg></button>
+</div></div></div>
 </div>
-<div class="lbl"><span>Back</span><span>Play / Pause</span><span>Next</span></div>
-</div>
-</div>
-
-<section class="guide">
-<div class="tabs" role="tablist">
-<button class="tab" id="tFind" role="tab" aria-selected="true">Find</button>
-<button class="tab" id="tSaved" role="tab" aria-selected="false">Saved</button>
-</div>
-<div id="vFind">
-<input type="text" id="q" placeholder="Search a station name" enterkeyhint="search" autocomplete="off" autocapitalize="off">
-<div class="chips" id="bands"></div>
-<div class="chips" id="cities"></div>
-<div class="chips" id="chips"></div>
-<label class="opt"><input type="checkbox" id="in" checked> India only</label>
-<label class="opt"><input type="checkbox" id="sec"> Only secure (https) streams</label>
-<ul id="res"></ul>
-</div>
-<div id="vSaved" hidden><ul id="fav"></ul></div>
-</section>
+<div class="cnt" id="cnt"></div>
+<ul id="ls"></ul>
+<p class="note">AM here means Akashvani’s main medium-wave channels; FM means FM Gold, Rainbow, Vividh Bharati and local FM. All India Radio stations load live from a public list; private FM (Radio City, Mirchi, Red FM and more) come from the open Radio Browser directory, so a few may not play. Needle position shows where a station sits in the list.</p>
 </main>
 <audio id="a" preload="none" playsinline></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
 <script>
 (function(){
-var $=function(id){return document.getElementById(id)};
-try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
-var a=$("a"),favs=[],results=[],queue=[],now=null,view="find",timer=0,wd=0,fell=false,filt={name:"",state:""};
+var $=function(i){return document.getElementById(i)},a=$("a"),S=[],ALL="All India",band="FM",st="Delhi",q="",cur=null,L=[],hls=null,CAP=250;
+var AIR="https://raw.githubusercontent.com/codito/akashvani/master/stations.json";
+var RB=["https://de1.api.radio-browser.info","https://at1.api.radio-browser.info","https://nl1.api.radio-browser.info"];
 var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
-var SERVERS=["https://de1.api.radio-browser.info","https://de2.api.radio-browser.info","https://fi1.api.radio-browser.info"];
-var CHIPS=[
-{l:"All"},{l:"Delhi",state:"Delhi"},{l:"Lucknow",name:"Lucknow"},{l:"Uttar Pradesh",state:"Uttar Pradesh"},
-{l:"Vividh Bharati",name:"Vividh Bharati"},{l:"FM Gold",name:"FM Gold"},{l:"Rainbow",name:"Rainbow"},
-{l:"Mirchi",name:"Mirchi"},{l:"Red FM",name:"Red FM"},{l:"Radio City",name:"Radio City"},{l:"Big FM",name:"Big FM"}
-];
-var TEST={n:"Test station (SomaFM Groove Salad)",g:"If this plays, the app works",u:"https://ice1.somafm.com/groovesalad-128-mp3"};
-var chipEls={},FEATURED=[
-{n:"Vividh Bharati (AIR)",g:"Delhi · Hindi · Akashvani",u:"https://air.pc.cdn.bitgravity.com/air/live/pbaudio001/playlist.m3u8"},
-{n:"AIR FM Gold Delhi 106.4",g:"Delhi · Hindi · Akashvani",u:"https://air.pc.cdn.bitgravity.com/air/live/pbaudio005/playlist.m3u8"},
-{n:"AIR FM Rainbow Delhi 102.6",g:"Delhi · Hindi · Akashvani",u:"https://air.pc.cdn.bitgravity.com/air/live/pbaudio004/playlist.m3u8"}
-];
-try{favs=JSON.parse(localStorage.getItem("fm.favs")||"[]")}catch(e){}
-try{now=JSON.parse(localStorage.getItem("fm.last")||"null")}catch(e){}
-function save(){try{localStorage.setItem("fm.favs",JSON.stringify(favs));localStorage.setItem("fm.last",JSON.stringify(now))}catch(e){}}
-function status(t){$("st").textContent=t}
-function setBtn(p,b){$("pi").innerHTML=p?PAUSE:PLAY;$("play").setAttribute("aria-label",p?"Pause":"Play");$("play").classList.toggle("busy",!!b);$("radio").classList.toggle("on-air",p&&!b);$("radio").classList.toggle("playing",p&&!b)}
-function isFav(s){return favs.some(function(f){return f.u===s.u})}
-function toggleFav(s){if(isFav(s))favs=favs.filter(function(f){return f.u!==s.u});else favs.push(s);save();draw()}
-function api(path){
-var i=0;
-function next(){
-if(i>=SERVERS.length)return Promise.reject(new Error("net"));
-var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);
-return fetch(SERVERS[i++]+path,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()}).catch(function(){clearTimeout(t);return next()});
-}
-return next();
-}
-function mapSt(s){
-var g=[s.state,s.language].filter(Boolean).join(" · ")||(s.tags||"").split(",").slice(0,2).join(", ");
-if(!/^https:\/\//i.test(s.url_resolved))g=(g?g+" · ":"")+"may not play";
-return{n:(s.name||"").trim(),g:g,u:s.url_resolved,st:(s.state||"")}
-}
-function findAM(){
-var city=filt.city||"",typed=filt.name||"",only=$("sec").checked;
-status("Searching…");results=[];draw();
-var terms=["All India Radio","Akashvani","AIR"];
-Promise.all(terms.map(function(t){
-return api("/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=300&countrycode=IN&name="+encodeURIComponent(t)).catch(function(){return[]})
-})).then(function(lists){
-var seen={};
-var out=[].concat.apply([],lists).filter(function(s){
-var n=s.name||"";
-if(!s.url_resolved||(only&&!/^https:\/\//i.test(s.url_resolved)))return false;
-var am=/\b(AM|MW)\b|medium wave|primary channel|national channel/i.test(n)||(/\b(AIR|Akashvani|All India Radio)\b/i.test(n)&&!/\bFM\b|rainbow|gold/i.test(n));
-if(!am)return false;
-if(typed&&n.toLowerCase().indexOf(typed.toLowerCase())<0)return false;
-if(city){var c=city.toLowerCase(),st=(s.state||"").toLowerCase();if(n.toLowerCase().indexOf(c)<0&&!(c==="delhi"?st.indexOf("delhi")>-1:st.indexOf("uttar")>-1))return false}
-return true}).map(mapSt).filter(function(s){var k=s.n.toLowerCase();if(!s.n||seen[k])return false;seen[k]=1;return true});
-results=out.slice(0,150);
-status(results.length?results.length+" AM stations":"No AM stations found");draw();
-});
-}
-function find(){
-if(filt.band==="AM"){findAM();return}
-var brand=filt.name,city=filt.city||"",delhi=/delhi/i.test(city);
-var p="/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=500";
-if(brand)p+="&name="+encodeURIComponent(brand);
-else if(city&&!delhi)p+="&name="+encodeURIComponent(city);
-if(delhi)p+="&state=Delhi";else if(filt.state)p+="&state="+encodeURIComponent(filt.state);
-if($("in").checked)p+="&countrycode=IN";
-var feat=FEATURED.filter(function(f){return(!brand||f.n.toLowerCase().indexOf(brand.toLowerCase())>-1)&&(!city||delhi)});
-status("Searching…");results=[];draw();
-api(p).then(function(list){
-var seen={},only=$("sec").checked;
-feat.forEach(function(f){seen[f.n.toLowerCase()]=1});
-var rest=list.filter(function(s){return s.url_resolved&&(!only||/^https:\/\//i.test(s.url_resolved))}).map(mapSt).filter(function(s){
-if(filt.band==="FM"&&/\b(AM|MW)\b/i.test(s.n))return false;
-var k=s.n.toLowerCase();if(!s.n||seen[k])return false;seen[k]=1;return true});
-if(brand&&city&&!delhi){
-var A=rest.filter(function(s){return s.n.toLowerCase().indexOf(city.toLowerCase())>-1});
-var B=rest.filter(function(s){return A.indexOf(s)<0&&/uttar/i.test(s.st)});
-var AB=A.concat(B);
-if(AB.length)rest=AB;
-}
-results=feat.concat(rest.slice(0,150));
-status(results.length?results.length+" stations":"No stations found");draw();
-}).catch(function(){results=feat;status(feat.length?"Directory offline, showing AIR only":"Can’t reach the directory");draw()});
-}
-function row(s,list,ul){
-var li=document.createElement("li");if(now&&now.u===s.u)li.className="on";
-var b=document.createElement("button");b.className="row";b.type="button";
-var t=document.createElement("b");t.textContent=s.n;var m=document.createElement("span");m.textContent=s.g||"Live radio";
-b.appendChild(t);b.appendChild(m);b.onclick=function(){queue=list;tune(s)};li.appendChild(b);
-var f=document.createElement("button");f.className="s";f.type="button";f.textContent=isFav(s)?"★":"☆";
-f.setAttribute("aria-label",(isFav(s)?"Remove ":"Save ")+s.n);f.onclick=function(){toggleFav(s)};li.appendChild(f);
-ul.appendChild(li);
-}
-function draw(){
-var ul=$("res");ul.innerHTML="";
-results.forEach(function(s){row(s,results,ul)});
-if(!results.length&&$("st").textContent!=="Searching…"){var n=document.createElement("li");n.innerHTML='<div class="note"></div>';n.firstChild.textContent="No stations matched. Try another name, tap All, or untick India only.";ul.appendChild(n)}
-var fl=$("fav");fl.innerHTML="";
-favs.forEach(function(s){row(s,favs,fl)});
-if(!favs.length){var e=document.createElement("li");e.innerHTML='<div class="note"></div>';e.firstChild.textContent="Tap ☆ on a station to save it here.";fl.appendChild(e)}
-var k=now?queue.findIndex(function(x){return x.u===now.u}):-1,n2=queue.length,pos=k>=0&&n2>1?k/(n2-1):0.5;
-$("needle").style.left=(pos*98)+"%";
-$("ring").style.transform="rotate("+(-130+260*pos)+"deg)";
-}
-function tune(s){
-now=s;save();$("name").textContent=s.n;$("meta").textContent=s.g||"Live radio";
-if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:s.g||"Live radio",album:"FM Radio"})}catch(e){}}
-fell=false;a.src=/^http:\/\//i.test(s.u)?s.u.replace(/^http:/i,"https:"):s.u;a.load();start();draw();
-}
-function start(){
-status("Tuning…");setBtn(true,true);clearTimeout(wd);
-wd=setTimeout(function(){
-if(!a.paused&&a.readyState>=3)return;
-if(now&&/^http:\/\//i.test(now.u)&&!fell){fell=true;a.src=now.u;a.load();start();return}
-a.pause();setBtn(false);status("No response (net "+a.networkState+", ready "+a.readyState+"). Try another");
-},12000);
-var p=a.play();
-if(p&&p.catch)p.catch(function(){status("Can’t play this stream");setBtn(false)});
-}
-function step(d){
-if(!queue.length&&now)queue=[now];
-if(!queue.length)return;
-var k=queue.findIndex(function(x){return now&&x.u===now.u});
-tune(queue[(k+d+queue.length)%queue.length]);
-}
-$("play").onclick=function(){
-if(!now)return;
-if(!a.src||a.src===location.href){tune(now);return}
-if(a.paused)start();else{a.pause();setBtn(false);status("Paused")}
-};
-$("next").onclick=function(){step(1)};
-$("prev").onclick=function(){step(-1)};
-a.addEventListener("playing",function(){clearTimeout(wd);status("Live");setBtn(true,false)});
-a.addEventListener("waiting",function(){status("Buffering…");setBtn(true,true)});
-a.addEventListener("error",function(){
-if(now&&/^http:\/\//i.test(now.u)&&!fell){fell=true;a.src=now.u;start();return}
-status("Can’t play this one (error "+(a.error?a.error.code:"?")+"). Try another");setBtn(false)});
-function tab(v){
-view=v;$("vFind").hidden=v!=="find";$("vSaved").hidden=v!=="saved";
-$("tFind").setAttribute("aria-selected",v==="find");$("tSaved").setAttribute("aria-selected",v==="saved");
-}
-$("tFind").onclick=function(){tab("find");queue=results};
-$("tSaved").onclick=function(){tab("saved");queue=favs};
-$("q").addEventListener("input",function(){
-filt={name:this.value.trim(),state:"",city:"",band:filt.band||""};
-["cities","chips"].forEach(function(id){[].forEach.call($(id).children,function(x,i){x.classList.toggle("sel",i===0)})});
-clearTimeout(timer);timer=setTimeout(find,450);
-});
-$("in").onchange=find;
-$("sec").onchange=find;
-var CITIES=[{l:"All cities"},{l:"Delhi"},{l:"Lucknow"},{l:"Noida"},{l:"Kanpur"},{l:"Varanasi"},{l:"Prayagraj"},{l:"Agra"},{l:"Meerut"}];
-var BRANDS=[{l:"All stations"},{l:"Vividh Bharati"},{l:"FM Gold"},{l:"Rainbow"},{l:"Radio City"},{l:"Red FM"},{l:"Big FM"},{l:"Mirchi"},{l:"My FM"}];
-function mkChips(arr,box,key){
-arr.forEach(function(c,i){
-var b=document.createElement("button");b.className="chip"+(i===0?" sel":"");b.type="button";b.textContent=c.l;
-b.onclick=function(){
-var same=i>0&&filt[key]===c.l;
-[].forEach.call(box.children,function(x){x.classList.remove("sel")});
-if(same||i===0){filt[key]="";box.children[0].classList.add("sel")}else{filt[key]=c.l;b.classList.add("sel")}
-$("q").value="";find();
-};
-box.appendChild(b);
-});
-}
-var BANDS=[{l:"FM + AM"},{l:"FM"},{l:"AM"}];
-mkChips(BANDS,$("bands"),"band");
-mkChips(CITIES,$("cities"),"city");
-mkChips(BRANDS,$("chips"),"name");
-if("mediaSession" in navigator){
-try{navigator.mediaSession.setActionHandler("play",function(){if(now)start()});
-navigator.mediaSession.setActionHandler("pause",function(){a.pause();setBtn(false)});
-navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});
-navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)})}catch(e){}
-}
-try{var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d");
-x.fillStyle="#6b4224";x.fillRect(0,0,180,180);x.fillStyle="#1c1109";x.fillRect(22,40,136,100);
-x.strokeStyle="#ffb12e";x.lineWidth=6;x.lineCap="round";x.beginPath();x.moveTo(40,100);x.lineTo(140,100);x.stroke();
-x.strokeStyle="#ff4a2e";x.beginPath();x.moveTo(100,56);x.lineTo(100,124);x.stroke();
-x.fillStyle="#ffb12e";x.beginPath();x.arc(60,160,8,0,7);x.fill();x.beginPath();x.arc(120,160,8,0,7);x.fill();
-$("ico").href=c.toDataURL("image/png")}catch(e){}
-if(now){$("name").textContent=now.n;$("meta").textContent=now.g||"Live radio";queue=[now]}
-setBtn(false);
-filt={name:"",state:"",city:""};
-find();
+function tc(s){return (s||"Other").toLowerCase().replace(/\b\w/g,function(m){return m.toUpperCase()}).trim()}
+try{var sv=JSON.parse(localStorage.getItem("br2")||"{}");if(sv.st)st=sv.st;if(sv.band)band=sv.band}catch(e){}
+function save(){try{localStorage.setItem("br2",JSON.stringify({st:st,band:band}))}catch(e){}}
+function states(){
+var m={};S.forEach(function(x){m[x.s]=1});var k=Object.keys(m).sort(),sel=$("st");sel.innerHTML="";
+[ALL].concat(k).forEach(function(s){var o=document.createElement("option");o.value=o.textContent=s;sel.appendChild(o)});
+if(st!=ALL&&!m[st])st=ALL;sel.value=st}
+function pos(){var i=L.indexOf(cur),n=Math.min(L.length,CAP),v=i<0||n<2?4:4+Math.min(i,n-1)/(n-1)*88;
+$("nf").style.left=(band=="FM"?v:4)+"%";$("na").style.left=(band=="AM"?v:4)+"%"}
+function render(){
+L=S.filter(function(x){return(st==ALL||x.s==st)&&x.f==(band=="FM")&&(x.n+" "+x.s).toLowerCase().indexOf(q)>-1});
+$("bf").className=band=="FM"?"on":"";$("ba").className=band=="AM"?"on":"";
+$("cnt").textContent=L.length+" "+band+" station"+(L.length==1?"":"s")+(st==ALL?" in India":" · "+st)+(L.length>CAP?" (showing "+CAP+", search to narrow)":"");
+var ul=$("ls");ul.innerHTML="";
+L.slice(0,CAP).forEach(function(x){var li=document.createElement("li");if(x===cur)li.className="on";
+var b=document.createElement("button");b.type="button";
+var t=document.createElement("b");t.textContent=x.n;var m=document.createElement("span");m.textContent=x.s+(x.air?" · All India Radio":"");
+b.appendChild(t);b.appendChild(m);b.onclick=function(){play(x)};li.appendChild(b);ul.appendChild(li)});
+pos()}
+function ui(on){$("pl").innerHTML=on?PAUSE:PLAY;$("pl").setAttribute("aria-label",on?"Pause":"Play");$("led").className=on?"led on":"led"}
+function load(u){
+if(hls){hls.destroy();hls=null}
+if(/\.m3u8/i.test(u)&&!a.canPlayType("application/vnd.apple.mpegurl")&&window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(u);hls.attachMedia(a)}else a.src=u}
+function play(x){
+cur=x;$("nm").textContent=x.n;$("sb").textContent="Tuning…";load(x.u);ui(true);
+var p=a.play();if(p&&p.catch)p.catch(function(){$("sb").textContent="Can’t play this one, try next";ui(false)});
+if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.n,artist:x.s,album:"Bharat Radio"})}catch(e){}}
+render()}
+function step(d){if(!L.length)return;var n=Math.min(L.length,CAP),i=L.indexOf(cur);play(L[i<0?(d>0?0:n-1):(i+d+n)%n])}
+$("pl").onclick=function(){if(!cur){if(L.length)play(L[0]);return}if(a.paused){a.play();ui(true)}else{a.pause();ui(false);$("sb").textContent="Paused"}};
+$("nx").onclick=function(){step(1)};$("pv").onclick=function(){step(-1)};
+$("bf").onclick=function(){band="FM";save();render()};$("ba").onclick=function(){band="AM";save();render()};
+$("st").onchange=function(){st=this.value;save();render()};
+$("q").oninput=function(){q=this.value.trim().toLowerCase();render()};
+a.addEventListener("playing",function(){$("sb").textContent="Live · "+(cur?cur.s:"");ui(true)});
+a.addEventListener("waiting",function(){$("sb").textContent="Buffering…"});
+a.addEventListener("error",function(){if(cur){$("sb").textContent="Can’t play this one, try next";ui(false)}});
+if("mediaSession" in navigator){try{navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)})}catch(e){}}
+try{var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d");x.fillStyle="#737a82";x.fillRect(0,0,180,180);x.fillStyle="#f5f7f9";x.fillRect(30,40,120,50);x.fillStyle="#2f6db5";x.fillRect(38,58,104,10);x.fillStyle="#e0382c";x.fillRect(80,54,5,18);x.fillStyle="#2a2f35";for(var i=0;i<6;i++)for(var j=0;j<10;j++){x.beginPath();x.arc(36+j*12,108+i*10,3,0,7);x.fill()}$("ico").href=c.toDataURL("image/png")}catch(e){}
+ui(false);$("cnt").textContent="Loading stations…";
+fetch(AIR).then(function(r){return r.json()}).then(function(d){
+d.forEach(function(x){if(x.stream_url)S.push({n:x.name,s:tc(x.state),u:x.stream_url,f:/FM|Rainbow|Gold|VBS|Vividh|VB |Raagam|Amrut/i.test(x.name),air:1})});
+states();render();priv(0)}).catch(function(){$("cnt").textContent="Couldn’t load station list. Check internet and reload.";priv(0)});
+function priv(i){
+if(i>=RB.length)return;
+fetch(RB[i]+"/json/stations/search?countrycode=IN&hidebroken=true&order=clickcount&reverse=true&limit=2000").then(function(r){return r.json()}).then(function(d){
+var seen={};S.forEach(function(x){seen[x.u]=1});
+d.forEach(function(x){var u=x.url_resolved||"",n=(x.name||"").trim();
+if(!n||!/^https:/i.test(u)||seen[u])return;seen[u]=1;
+S.push({n:n,s:tc(x.state),u:u,f:!/\bAM\b/i.test(n)})});
+states();render()}).catch(function(){priv(i+1)})}
 })();
 </script>
 </body>
